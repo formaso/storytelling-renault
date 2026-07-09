@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Storytelling & Objections Renault</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f0f0; color: #1a1a1a; }
+
+.header { background: #1a1a1a; color: #fff; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; height: 80px; }
+.diamond { width: 44px; height: 44px; background: #EFDF00; clip-path: polygon(50% 0%,100% 50%,50% 100%,0% 50%); flex-shrink: 0; margin-right: 16px; }
+.header-title { font-size: 22px; font-weight: 700; }
+.header-sub { font-size: 13px; color: #aaa; margin-top: 2px; }
+.badge { background: #EFDF00; color: #000; font-size: 12px; font-weight: 800; padding: 6px 16px; border-radius: 20px; letter-spacing: .05em; white-space: nowrap; }
+
+.progress-bar { background: #222; height: 4px; }
+.progress-fill { background: #EFDF00; height: 100%; transition: width .3s; }
+
+.nav { background: #111; padding: 0 32px; display: flex; overflow-x: auto; }
+.nav-btn { background: none; border: none; color: #aaa; font-size: 15px; font-weight: 700; padding: 12px 18px; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; transition: all .15s; letter-spacing: .03em; }
+.nav-btn:hover { color: #fff; }
+.nav-btn.active { color: #EFDF00; border-bottom-color: #EFDF00; }
+
+.main { max-width: 1100px; margin: 0 auto; padding: 24px 24px 60px; }
+
+.card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,.1); }
+
+.obj-header { background: #1a1a1a; padding: 20px 24px; display: flex; align-items: flex-start; gap: 16px; }
+.obj-num { background: #EFDF00; color: #000; font-size: 24px; font-weight: 900; min-width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.obj-cat { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #EFDF00; margin-bottom: 6px; }
+.obj-text { font-size: 18px; font-style: italic; color: #fff; line-height: 1.5; }
+
+/* DÉCOUVERTE */
+.decouverte { background: #0d0d0d; border-bottom: 2px solid #EFDF00; padding: 16px 24px; }
+.deco-title-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.deco-badge { width: 28px; height: 28px; background: #EFDF00; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; color: #000; flex-shrink: 0; }
+.deco-label { color: #EFDF00; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.deco-sub { color: #999; font-size: 12px; margin-top: 2px; }
+.deco-sub strong { color: #EFDF00; }
+.fields-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.field-label { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: #ccc; margin-bottom: 4px; }
+.field-input { width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid #333; background: #1a1a1a; color: #fff; font-size: 13px; outline: none; font-family: inherit; }
+.field-input::placeholder { color: #555; }
+.field-input:focus { border-color: #EFDF00; }
+.gen-btn { background: #EFDF00; color: #000; border: none; border-radius: 6px; padding: 10px 24px; font-weight: 800; font-size: 13px; cursor: pointer; letter-spacing: .04em; font-family: inherit; }
+.gen-btn:hover { background: #d4c500; }
+.gen-ok { color: #6fca6f; font-size: 12px; font-weight: 700; margin-left: 14px; display: none; }
+
+/* STEPS */
+.steps { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.step { display: grid; grid-template-columns: 38px 1fr; }
+.step-badge { width: 30px; height: 30px; border-radius: 50%; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.step-body { background: #f8f8f8; border-radius: 8px; padding: 12px 16px; border-left: 3px solid #ddd; }
+.step-tag { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .09em; margin-bottom: 6px; color: #777; }
+.step-content { font-size: 14px; line-height: 1.7; color: #1a1a1a; }
+
+.step-a .step-badge { background: #1a1a1a; color: #EFDF00; }
+.step-a .step-body { border-left-color: #1a1a1a; }
+.step-b .step-badge { background: #EFDF00; color: #000; }
+.step-b .step-body { border-left-color: #ddd; transition: background .4s, border-color .4s; }
+.step-b .step-body.generated { background: #fffbe6; border-left-color: #EFDF00; }
+.step-b .step-tag.generated { color: #8a6f00; }
+.step-c .step-badge { background: #58595B; color: #fff; }
+.step-c .step-body { border-left-color: #58595B; }
+.step-d .step-badge { background: #1a1a1a; color: #EFDF00; }
+.step-d .step-body { border-left-color: #1a1a1a; }
+
+.story-placeholder { font-size: 13px; line-height: 1.65; color: #888; font-style: italic; }
+.story-placeholder strong { color: #555; font-style: normal; }
+
+.tip-box { background: #fffbe6; border: 1px solid #EFDF00; border-radius: 8px; padding: 10px 14px; font-size: 12.5px; line-height: 1.6; color: #4a3d00; }
+
+.card-footer { background: #1a1a1a; color: #aaa; padding: 10px 24px; font-size: 12px; border-top: 2px solid #EFDF00; }
+.card-footer strong { color: #EFDF00; }
+
+.nav-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
+.nav-bottom-btn { background: #1a1a1a; color: #fff; border: none; border-radius: 6px; padding: 10px 24px; font-weight: 700; font-size: 14px; cursor: pointer; font-family: inherit; }
+.nav-bottom-btn:disabled { background: #ccc; color: #888; cursor: default; }
+.nav-counter { color: #888; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div style="display:flex;align-items:center">
+    <div class="diamond"></div>
+    <div>
+      <div class="header-title">Storytelling &amp; Traitement des objections</div>
+      <div class="header-sub">Formation comportementale Vendeurs · 12 objections types</div>
+    </div>
+  </div>
+  <div style="text-align:right"><div style="color:#EFDF00;font-size:13px;font-weight:800;letter-spacing:.05em">FormaSo</div><div style="color:#aaa;font-size:12px;margin-top:2px">Sophie Sirgue</div></div>
+</div>
+
+<div class="progress-bar"><div class="progress-fill" id="progress" style="width:8.33%"></div></div>
+
+<div class="nav" id="nav"></div>
+
+<div class="main">
+  <div class="card" id="card">
+
+    <div class="obj-header">
+      <div class="obj-num" id="obj-num">01</div>
+      <div>
+        <div class="obj-cat" id="obj-cat"></div>
+        <div class="obj-text" id="obj-text"></div>
+      </div>
+    </div>
+
+    <div class="decouverte">
+      <div class="deco-title-row">
+        <div class="deco-badge">D</div>
+        <div>
+          <div class="deco-label">Phase Découverte — Ce que vous avez appris sur ce client</div>
+          <div class="deco-sub">Renseignez le profil client — <strong>initiales uniquement (RGPD)</strong> — pour ancrer le storytelling dans <em>sa</em> réalité</div>
+        </div>
+      </div>
+      <div class="fields-grid">
+        <div>
+          <label class="field-label">Initiales client (RGPD)</label>
+          <input class="field-input" id="f-initiales" type="text" placeholder="Ex : M.D." />
+        </div>
+        <div>
+          <label class="field-label">Profession / Secteur</label>
+          <input class="field-input" id="f-profession" type="text" placeholder="Ex : commercial, infirmière…" />
+        </div>
+        <div>
+          <label class="field-label">Trajets / Zones géo.</label>
+          <input class="field-input" id="f-trajets" type="text" placeholder="Ex : Bordeaux–Paris, région rurale" />
+        </div>
+        <div>
+          <label class="field-label">Usage principal</label>
+          <input class="field-input" id="f-usage" type="text" placeholder="Ex : famille, tournées pro, loisirs" />
+        </div>
+        <div>
+          <label class="field-label">Priorité exprimée</label>
+          <input class="field-input" id="f-priorite" type="text" placeholder="Ex : économies, confort, rapidité" />
+        </div>
+        <div>
+          <label class="field-label">Situation / Contexte</label>
+          <input class="field-input" id="f-situation" type="text" placeholder="Ex : véhicule HS, primo-accédant" />
+        </div>
+      </div>
+      <button class="gen-btn" onclick="generateStory()">▶ Générer le storytelling personnalisé</button>
+      <span class="gen-ok" id="gen-ok">✓ Histoire générée — voir étape B</span>
+    </div>
+
+    <div class="steps">
+      <div class="step step-a">
+        <div><div class="step-badge">A</div></div>
+        <div class="step-body">
+          <div class="step-tag">Accueil</div>
+          <div class="step-content" id="step-accueil"></div>
+        </div>
+      </div>
+
+      <div class="step step-b">
+        <div><div class="step-badge">B</div></div>
+        <div class="step-body" id="step-b-body">
+          <div class="step-tag" id="step-b-tag">Mon histoire — en attente du profil client</div>
+          <div class="step-content" id="step-story">
+            <span class="story-placeholder">Renseignez le profil client dans la <strong>Phase Découverte</strong> ci-dessus, puis cliquez sur <strong>« Générer »</strong> pour obtenir une histoire construite sur ce que ce client vous a dit — ses trajets, sa situation, ses priorités — et le projeter dans un futur désirable.<br><br><span style="color:#bbb;font-size:12px">Le storytelling efficace ne parle pas d'un client fictif : il parle <em>de lui</em>.</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step step-c">
+        <div><div class="step-badge">C</div></div>
+        <div class="step-body">
+          <div class="step-tag">Message clé</div>
+          <div class="step-content" id="step-message"></div>
+        </div>
+      </div>
+
+      <div class="step step-d">
+        <div><div class="step-badge">D</div></div>
+        <div class="step-body">
+          <div class="step-tag">Relance</div>
+          <div class="step-content" id="step-relance"></div>
+        </div>
+      </div>
+
+      <div class="tip-box"><strong>Point formateur :</strong> <span id="step-tip"></span></div>
+    </div>
+
+    <div class="card-footer">Carte <span id="footer-num"></span>/12 · <strong>Règle d'or :</strong> <span id="footer-regel"></span></div>
+  </div>
+
+  <div class="nav-bottom">
+    <button class="nav-bottom-btn" id="btn-prev" onclick="move(-1)">← Précédente</button>
+    <span class="nav-counter" id="nav-counter">1 / 12</span>
+    <button class="nav-bottom-btn" id="btn-next" onclick="move(1)">Suivante →</button>
+  </div>
+</div>
+
+<script>
+var current = 0;
+
+var objections = [
+  {
+    cat: "Électrique — Autonomie",
+    text: "L'autonomie des voitures électriques est trop limitée, je ne veux pas tomber en panne sur l'autoroute.",
+    accueil: "« C'est une vraie question, et je comprends parfaitement cette inquiétude — c'est l'une des premières choses que mes clients me soulèvent. Vous avez raison d'y penser avant de vous engager. »",
+    story: function(p) {
+      var nom = p.initiales || "votre client";
+      var metier = p.profession || "professionnel en déplacement";
+      var trajet = p.trajets || "ses trajets habituels";
+      var prio = p.priorite || "la sérénité de conduite";
+      return "« " + nom + " est " + metier + ". En phase de découverte, vous avez appris que ses trajets réguliers — " + trajet + " — étaient au cœur de ses inquiétudes, et que " + prio + " guidait sa décision. J'ai cartographié son parcours avec lui. On a planifié une pause de 22 minutes à l'aire de Vierzon — le temps d'un café. Depuis 6 mois, il conduit la Mégane E-Tech. Son dernier message : <strong>\"Je ne reviendrais pas au thermique.\"</strong> Ce n'était pas un argument technique qui l'a convaincu — c'était de voir <em>son</em> trajet projeté sur la carte. »";
+    },
+    message: "« Aujourd'hui, l'autonomie n'est plus un obstacle — c'est une organisation différente. Et souvent, elle colle parfaitement avec vos habitudes sans que vous ayez à vous adapter. »",
+    relance: "« Quels sont vos trajets les plus longs dans votre semaine type ? On peut regarder ensemble si votre usage correspond — je pense que vous allez être surpris. »",
+    tip: "Maîtriser les chiffres d'autonomie réelle (WLTP vs réel) et les aires avec bornes rapides sur les axes clés (A10, A6, A63…). La crédibilité du récit vient du détail géographique précis.",
+    regel: "Un chiffre concret vaut mieux qu'une promesse générale."
+  },
+  {
+    cat: "Électrique — Temps de charge",
+    text: "Le temps de charge est beaucoup trop long, je n'ai pas le temps d'attendre des heures à chaque arrêt.",
+    accueil: "« Je vous entends, le temps c'est précieux — et cette image des heures d'attente devant une prise, on l'a tous en tête. Elle mérite qu'on en parle vraiment. »",
+    story: function(p) {
+      var nom = p.initiales || "votre client";
+      var metier = p.profession || "professionnel actif";
+      var sit = p.situation || "rentre chez lui chaque soir";
+      var prio = p.priorite || "gagner du temps";
+      return "« " + nom + " est " + metier + ". En phase de découverte, vous avez appris qu'il " + sit + " et que " + prio + " est sa priorité absolue. On a installé une Wallbox dans son garage — il branche le soir en arrivant, comme son téléphone. Le matin, <strong>100 % de charge.</strong> Il ne s'est plus arrêté à une station-service depuis 8 mois. Il dit que c'est <em>\"le changement le plus invisible qu'il ait jamais fait\"</em>. Votre découverte a rendu cette histoire possible — sans elle, on serait resté sur l'autonomie en km. »";
+    },
+    message: "« Pour 95 % des usages quotidiens, la charge se fait la nuit à domicile — vous ne perdez aucune minute. La charge rapide en déplacement, c'est l'exception, pas la règle. »",
+    relance: "« Vous avez la possibilité d'installer une borne chez vous, ou vous êtes plutôt en appartement ? Je vous explique les deux solutions selon votre situation. »",
+    tip: "Maîtriser l'offre Wallbox Renault, les aides à l'installation (ADVENIR), et distinguer charge lente (nuit) / charge rapide (DC, 30 min à 80%). Ne pas promettre des temps irréalistes.",
+    regel: "Renverser la perspective — la charge se fait pendant qu'on dort, pas pendant qu'on attend."
+  },
+  {
+    cat: "Infrastructure — Bornes de recharge",
+    text: "Il n'y a pas assez de bornes de recharge. Dans ma région, je me retrouverais vite bloqué.",
+    accueil: "« C'est légitime de se poser cette question, surtout selon où vous habitez. Cette inquiétude, je la respecte totalement — mieux vaut vérifier que regretter. »",
+    story: function(p) {
+      var nom = p.initiales || "votre client";
+      var trajet = p.trajets || "sa région";
+      var usage = p.usage || "ses déplacements locaux";
+      return "« " + nom + " vous avait parlé de " + trajet + " — une zone qu'on pourrait qualifier de peu desservie. Au lieu d'arguments généraux, on a ouvert Chargemap en direct et tapé " + trajet + ". 3 bornes dans un rayon de 15 km. <strong>Il n'a jamais eu à les utiliser en urgence</strong> — la charge domicile couvre tout " + usage + ". Mais savoir qu'elles existaient a tout changé dans sa tête. C'est votre écoute pendant la découverte qui a permis de montrer la carte au bon endroit, pour ce client-là. »";
+    },
+    message: "« Le réseau public, c'est le filet de sécurité. La recharge à domicile, c'est la réalité quotidienne. Et ce réseau grandit chaque mois — la France vise 400 000 bornes publiques d'ici 2030. »",
+    relance: "« Vous habitez où exactement ? On peut regarder ensemble le maillage autour de chez vous — là, maintenant, sur l'application. Ça prend deux minutes. »",
+    tip: "Avoir l'app Chargemap ou ABRP sur son téléphone et savoir s'en servir en démonstration live est un atout majeur.",
+    regel: "Montrer plutôt que convaincre — la carte des bornes en temps réel est l'argument le plus fort."
+  },
+  {
+    cat: "Environnement — Pollution batterie",
+    text: "La fabrication des batteries est très polluante. Ce n'est finalement pas si écologique que ça.",
+    accueil: "« C'est un vrai sujet, et je suis content que vous le posiez — c'est une objection sérieuse qui mérite une réponse sérieuse, pas du greenwashing. »",
+    story: function(p) {
+      var nom = p.initiales || "votre client";
+      var prio = p.priorite || "l'impact réel, pas les slogans";
+      var metier = p.profession || "quelqu'un de sensible aux enjeux environnementaux";
+      return "« " + nom + " est " + metier + ". Vous aviez entendu pendant la découverte que " + prio + " comptait pour lui — pas les discours marketing. Alors on n'a pas joué la carte \"zéro émission à l'usage\". On a sorti les données cycle de vie : sur 200 000 km, une Mégane E-Tech émet <strong>en moyenne 50 % de CO₂ en moins</strong> qu'un équivalent thermique, fabrication incluse. Il a fait le calcul lui-même. Il a acheté. Ce qui l'a convaincu, c'est que vous l'avez pris au sérieux dès la phase de découverte. »";
+    },
+    message: "« Sur l'ensemble du cycle de vie — fabrication, usage, recyclage — le bilan carbone du véhicule électrique est meilleur. Et il s'améliore à mesure que le mix énergétique français décarbone. »",
+    relance: "« L'aspect écologique est important pour vous — qu'est-ce qui compte le plus : l'impact sur l'air en ville, le bilan carbone global, ou les deux ? »",
+    tip: "Connaître les études ACV (Analyse de Cycle de Vie) sur les modèles Renault. Ne jamais prétendre qu'un VE est parfait — montrer que le bilan est meilleur sur la durée.",
+    regel: "Accepter la complexité — ne pas nier les limites, les contextualiser avec des données."
+  },
+  {
+    cat: "Budget — Prix d'achat électrique",
+    text: "C'est beaucoup trop cher pour moi. Je ne peux pas me permettre une voiture électrique.",
+    accueil: "« Le budget, c'est souvent ce qui décide tout — et je comprends qu'on ne veuille pas s'engager dans quelque chose qui ne correspond pas à sa réalité financière. »",
+    story: function(p) {
+      var nom = p.initiales || "votre client";
+      var sit = p.situation || "dans une situation financière similaire";
+      var usage = p.usage || "ses trajets quotidiens";
+      return "« " + nom + " était " + sit + ". En phase de découverte, vous aviez compris que " + usage + " représentaient environ 15 000 km/an — une donnée clé pour le calcul. On a construit l'équation ensemble : bonus écologique, économies carburant, entretien réduit. Sur 4 ans, <strong>le coût réel de possession était inférieur à son ancienne voiture.</strong> Il n'a pas acheté une voiture — il a investi dans une équation qui lui rapporte. Ce calcul n'était possible que parce que vous aviez posé les bonnes questions pendant la découverte. »";
+    },
+    message: "« Le prix d'achat n'est pas le coût de possession. Sur 4 ans, avec le bonus écologique, les économies de carburant et l'entretien réduit, une électrique peut coûter moins qu'un thermique équivalent. »",
+    relance: "« Sur combien d'années vous projetez-vous généralement avec un véhicule ? Et quel est votre kilométrage annuel approximatif ? On fait le calcul ensemble. »",
+    tip: "Maîtriser le calculateur TCO (Total Cost of Ownership) Renault. Intégrer bonus écologique, économies carburant, entretien, assurance. Adapter le calcul au profil réel du client.",
+    regel: "Raisonner en coût total de possession, pas en prix d'achat."
+  },
+  {
+    cat: "Technologie — Complexité numérique",
+    text: "Je ne suis pas à l'aise avec toute cette technologie. J'ai peur de ne pas savoir l'utiliser.",
+    accueil: "« C'est une préoccupation légitime — la technologie doit vous simplifier la vie, pas vous la compliquer. Et on va regarder ensemble si c'est réellement le cas. »",
+    story: function(p) {
+      var nom = p.initiales || "votre client";
+      var prio = p.priorite || "la simplicité";
+      var usage = p.usage || "son usage au quotidien";
+      return "« " + nom + " vous avait clairement exprimé que " + prio + " était non-négociable pour lui, et que la technologie l'intimidait dans " + usage + ". Vous n'avez pas cherché à le convaincre sur le papier. Vous lui avez mis le volant entre les mains, vous avez activé la navigation vocale, et vous avez dit : <em>\"Dites-lui où vous allez.\"</em> Dix minutes plus tard, il vous demandait comment activer le régulateur adaptatif. <strong>La découverte avait révélé la peur ; l'essai a révélé le plaisir.</strong> C'est votre écoute initiale qui a orienté la bonne démonstration. »";
+    },
+    message: "« L'interface OpenR Link a été pensée pour être intuitive dès les premières minutes. Et si vous avez une question, notre équipe est là — pas seulement le jour de la livraison. »",
+    relance: "« Quel est le système que vous utilisez le plus dans votre voiture actuelle ? On part de là pour vous montrer comment ça fonctionne ici. »",
+    tip: "Proposer systématiquement un essai prolongé (1h minimum) pour les clients technophobes. Avoir un protocole de prise en main progressive : climatisation, navigation, téléphone, puis ADAS.",
+    regel: "L'essai terrain vaut mieux que toute démonstration commerciale."
+  },
+  {
+    cat: "Image de marque — Prestige",
+    text: "Renault c'est bien, mais ce n'est pas une marque premium. J'ai envie d'autre chose.",
+    accueil: "« Je comprends — l'image d'une marque, ça compte autant que le produit lui-même. Et je vais vous montrer quelque chose qui pourrait vous surprendre. »",
+    story: function(p) {
+      var nom = p.initiales || "votre client";
+      var prio = p.priorite || "le prestige et la technologie embarquée";
+      var metier = p.profession || "chef d'entreprise";
+      return "« " + nom + ", " + metier + ". Vous aviez noté pendant la découverte que " + prio + " étaient ses critères clés — pas seulement le badge sur le capot. Vous n'avez pas commencé par un argumentaire marque. Vous avez proposé l'essai de l'Espace E-Tech, \"juste pour voir\". Au bout de 20 minutes, il demandait les délais de livraison. Ce qui l'a convaincu : l'écran 40 cm, le système Harman Kardon, la finition intérieure. <strong>\"Je ne pensais pas que Renault pouvait faire ça\"</strong> — c'est lui qui l'a dit. Votre découverte avait ciblé le bon modèle ; l'essai a fait le reste. »";
+    },
+    message: "« Renault a repositionné toute sa gamme vers le haut depuis 2022. L'Espace, l'Austral, la Rafale — des véhicules qui se comparent aux meilleures références européennes, à un rapport valeur-prix souvent imbattable. »",
+    relance: "« Qu'est-ce qui est le plus important pour vous dans un véhicule premium — le confort, la technologie, le statut extérieur ? On part de ce que vous cherchez vraiment. »",
+    tip: "Connaître les équipements de série des finitions hautes (Techno, Esprit Alpine) et savoir les comparer à la concurrence directe (VW Tiguan, Peugeot 5008).",
+    regel: "Proposer l'essai — aucun argument ne vaut l'expérience physique du véhicule."
+  },
+  {
+    cat: "Prix — Augmentation tarifaire",
+    text: "Les prix Renault ont explosé ces dernières années pour une marque qui se voulait accessible.",
+    accueil: "« Vous avez raison, les prix ont augmenté — et ce n'est pas propre à Renault. Votre observation est juste et mérite qu'on l'aborde franchement. »",
+    story: function(p) {
+      var nom = p.initiales || "votre client";
+      var prio = p.priorite || "le rapport qualité-prix";
+      var sit = p.situation || "avait acheté une Clio en 2018";
+      return "« " + nom + " " + sit + ". Grâce à la découverte, vous saviez que " + prio + " était ce qui guidait ses décisions — il avait besoin de transparence, pas de défense du prix. Vous n'avez pas argumenté. Vous avez proposé de comparer à équipements constants. En 2018 : radars de recul en option, pas de régulateur adaptatif, pas de CarPlay natif. Aujourd'hui, tout de série. À équipements identiques, <strong>la hausse réelle est de 8 % — soit moins que l'inflation.</strong> <em>\"Je n'attendais pas ça\"</em>, a-t-il dit. La découverte avait révélé ce dont il avait besoin pour décider. »";
+    },
+    message: "« Le prix catalogue a augmenté, mais le contenu du véhicule aussi — souvent de manière plus importante. Comparer des prix sans comparer les équipements, c'est comparer des choses différentes. »",
+    relance: "« Vous aviez quel modèle avant ? On peut faire cet exercice ensemble — comparer votre ancienne dotation avec ce que vous auriez aujourd'hui au même budget. »",
+    tip: "Maîtriser l'évolution des équipements de série sur 5 ans pour les modèles clés (Clio, Captur). Avoir des éléments de comparaison inflationniste (INSEE).",
+    regel: "Comparer à équipements constants — le prix isolé ne veut rien dire."
+  },
+  {
+    cat: "Financement — Banque vs concessionnaire",
+    text: "Je préfère financer par ma banque. Vos offres de financement, c'est toujours plus cher au final.",
+    accueil: "« C'est une démarche sérieuse de comparer — je ne peux que vous encourager à le faire. Et vous avez eu raison d'en parler, parce que ce n'est pas toujours ce qu'on croit. »",
+    story: function(p) {
+      var nom = p.initiales || "votre client";
+      var metier = p.profession || "quelqu'un particulièrement attentif aux chiffres";
+      var prio = p.priorite || "la maîtrise financière";
+      return "« " + nom + " est " + metier + ". En découverte, vous avez su que " + prio + " était sa boussole — il n'avait pas besoin de promesses, il avait besoin de preuves. Alors vous n'avez pas argumenté. Vous avez proposé de simuler côte à côte. Son offre bancaire : 4,9 %. Notre offre RCI : 2,9 % + remise constructeur réservée aux financements maison. Coût total de crédit : <strong>1 400 euros de moins sur 48 mois.</strong> <em>\"Je n'aurais jamais cru ça\"</em>, a-t-il dit. La découverte avait révélé qu'il avait besoin de chiffres, pas de discours. »";
+    },
+    message: "« Le financement RCI Banque bénéficie souvent de taux négociés en volume et de remises constructeur exclusives. La comparaison réelle se fait sur le coût total — pas seulement le taux affiché. »",
+    relance: "« Vous avez déjà un chiffre de votre banque ? On fait la comparaison maintenant — si votre banque est vraiment moins chère, je vous le dis. »",
+    tip: "Maîtriser les outils de simulation RCI, connaître les offres du moment (LOA, LLD, crédit classique). La transparence désarme la méfiance.",
+    regel: "Proposer la comparaison en direct — refuser de comparer, c'est perdre la vente."
+  },
+  {
+    cat: "Service client — SAV",
+    text: "Je n'ai pas confiance dans votre service après-vente. J'ai entendu des retours négatifs.",
+    accueil: "« Je prends ça très au sérieux. La confiance dans le service après-vente, c'est souvent ce qui fait ou défait une relation sur la durée. Merci de me le dire directement. »",
+    story: function(p) {
+      var nom = p.initiales || "votre client";
+      var prio = p.priorite || "la fiabilité du service dans la durée";
+      var sit = p.situation || "avait eu une mauvaise expérience passée";
+      return "« " + nom + " " + sit + ". En découverte, vous avez senti que " + prio + " était le point de blocage réel — plus que le véhicule lui-même. Vous ne lui avez pas sorti des chiffres de satisfaction client. Vous l'avez emmené rencontrer notre chef d'atelier. Il a vu l'organisation, il a posé ses questions, il a touché du concret. Deux semaines après, il signait. <strong>La confiance ne se vend pas — elle se démontre.</strong> Et c'est la découverte qui vous avait montré où était la vraie objection. »";
+    },
+    message: "« Chaque concession a son équipe et ses standards propres. Ce que je peux vous garantir ici, c'est notre niveau de service — je vous mets en contact avec notre chef d'atelier si vous le souhaitez. »",
+    relance: "« Les retours que vous avez entendus, c'était dans quelle concession ? Et qu'est-ce qui s'était passé exactement ? Je veux comprendre ce que vous ne voulez surtout pas revivre. »",
+    tip: "Valoriser les indicateurs SAV de la concession (taux de satisfaction, délai de prise en charge, avis Google). Proposer une visite de l'atelier est un outil puissant de réassurance.",
+    regel: "Différencier la marque de la concession — la relation se joue ici, pas ailleurs."
+  },
+  {
+    cat: "Prix — Comparaison concurrence",
+    text: "Pour ce prix-là, je peux m'offrir une Toyota ou une Volkswagen qui a une meilleure réputation.",
+    accueil: "« C'est tout à fait normal de comparer — c'est même ce que je conseille à tous mes clients. Toyota et Volkswagen, ce sont de très bonnes marques. La question c'est : qu'est-ce qui vous correspond le mieux, vous ? »",
+    story: function(p) {
+      var nom = p.initiales || "votre client";
+      var usage = p.usage || "son usage familial précis";
+      var prio = p.priorite || "le confort de sa famille";
+      return "« " + nom + " — vous saviez, grâce à la découverte, que " + prio + " primait sur tout, et que " + usage + " était le critère d'évaluation réel. Il hésitait entre l'Austral et un Tiguan. Vous n'avez pas dénigré la concurrence. Vous avez proposé les deux essais. Ce qui a fait la différence : le système multimédia de l'Austral, plus intuitif, et l'empattement arrière, nettement plus généreux — exactement ce qui comptait pour " + usage + ". <strong>Il conduit l'Austral depuis 14 mois.</strong> Quand je lui ai demandé s'il avait regretté, il m'a ri au nez. »";
+    },
+    message: "« Le meilleur véhicule, c'est celui qui correspond à votre usage réel — pas à une réputation générale. À équipements comparables, Renault offre souvent plus de valeur perçue à budget identique. »",
+    relance: "« Vous avez déjà essayé le modèle qui vous intéresse ici ? Si ce n'est pas fait, c'est par là que ça commence — aucun argument ne remplace 20 minutes au volant. »",
+    tip: "Avoir en tête 2-3 points de différenciation objectifs par concurrent clé (Toyota, VW, Peugeot) sur les modèles en compétition directe.",
+    regel: "Ne jamais attaquer la concurrence — comparer avec des faits, proposer l'essai."
+  },
+  {
+    cat: "Service — Délai de livraison",
+    text: "J'ai besoin d'un véhicule rapidement. Les délais de livraison chez vous, c'est souvent 3 à 4 mois.",
+    accueil: "« J'entends l'urgence, et je ne vais pas vous faire perdre votre temps avec une offre qui ne colle pas à votre calendrier. Dites-moi : c'est dans combien de temps, concrètement ? »",
+    story: function(p) {
+      var nom = p.initiales || "votre client";
+      var sit = p.situation || "son véhicule qui rendait l'âme";
+      var prio = p.priorite || "la rapidité de livraison";
+      return "« " + nom + " — vous aviez identifié lors de la découverte que " + prio + " était impérative à cause de " + sit + ". Vous n'avez pas proposé une commande sur mesure. Vous avez ouvert le stock en temps réel. <strong>Une Clio disponible, chez lui en 8 jours ouvrés.</strong> Pas le modèle de ses rêves exact — mais la bonne solution au bon moment. Il est reparti satisfait, et m'a envoyé 2 clients depuis. La découverte avait défini la contrainte ; le stock a fourni la réponse au bon endroit, au bon moment. »";
+    },
+    message: "« Les délais longs, c'est pour les véhicules commandés sur mesure. Notre stock disponible, c'est une autre réalité — souvent livrable en moins de 15 jours. Regardons ensemble ce qu'on a. »",
+    relance: "« Vous avez besoin du véhicule pour quand exactement ? Et sur votre liste de critères, qu'est-ce qui est absolument non-négociable — et qu'est-ce que vous pourriez adapter si le reste correspond ? »",
+    tip: "Connaître en temps réel le stock disponible de la concession et du réseau régional. Savoir basculer vers une offre de location courte durée ou un véhicule de démonstration pour les cas d'urgence réelle.",
+    regel: "Qualifier l'urgence précisément avant de promettre — puis montrer ce qu'on a en stock."
+  }
+];
+
+function getProfile() {
+  return {
+    initiales: document.getElementById('f-initiales').value.trim(),
+    profession: document.getElementById('f-profession').value.trim(),
+    trajets: document.getElementById('f-trajets').value.trim(),
+    usage: document.getElementById('f-usage').value.trim(),
+    priorite: document.getElementById('f-priorite').value.trim(),
+    situation: document.getElementById('f-situation').value.trim()
+  };
+}
+
+function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+function render(idx) {
+  var o = objections[idx];
+  document.getElementById('obj-num').textContent = pad(idx + 1);
+  document.getElementById('obj-cat').textContent = o.cat;
+  document.getElementById('obj-text').textContent = '\u00AB ' + o.text + ' \u00BB';
+  document.getElementById('step-accueil').innerHTML = o.accueil;
+  document.getElementById('step-message').innerHTML = o.message;
+  document.getElementById('step-relance').innerHTML = o.relance;
+  document.getElementById('step-tip').textContent = o.tip;
+  document.getElementById('footer-num').textContent = pad(idx + 1);
+  document.getElementById('footer-regel').textContent = o.regel;
+  document.getElementById('progress').style.width = ((idx + 1) / 12 * 100) + '%';
+  document.getElementById('nav-counter').textContent = (idx + 1) + ' / 12';
+  document.getElementById('btn-prev').disabled = idx === 0;
+  document.getElementById('btn-next').disabled = idx === 11;
+
+  // reset story
+  var body = document.getElementById('step-b-body');
+  var tag = document.getElementById('step-b-tag');
+  var story = document.getElementById('step-story');
+  body.classList.remove('generated');
+  tag.classList.remove('generated');
+  tag.textContent = 'Mon histoire — en attente du profil client';
+  story.innerHTML = '<span class="story-placeholder">Renseignez le profil client dans la <strong>Phase Découverte</strong> ci-dessus, puis cliquez sur <strong>\u00AB\u00A0G\u00E9n\u00E9rer\u00A0\u00BB</strong> pour obtenir une histoire construite sur ce que ce client vous a dit — ses trajets, sa situation, ses priorités.<br><br><span style="color:#bbb;font-size:12px">Le storytelling efficace ne parle pas d\'un client fictif : il parle <em>de lui</em>.</span></span>';
+  document.getElementById('gen-ok').style.display = 'none';
+
+  // nav buttons
+  document.querySelectorAll('.nav-btn').forEach(function(b, i) {
+    b.classList.toggle('active', i === idx);
+  });
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function generateStory() {
+  var p = getProfile();
+  var o = objections[current];
+  var text = o.story(p);
+  var body = document.getElementById('step-b-body');
+  var tag = document.getElementById('step-b-tag');
+  body.classList.add('generated');
+  tag.classList.add('generated');
+  tag.textContent = 'Storytelling personnalis\u00E9 \u2736 ancr\u00E9 dans la d\u00E9couverte';
+  document.getElementById('step-story').innerHTML = text;
+  document.getElementById('gen-ok').style.display = 'inline';
+}
+
+function move(dir) {
+  var next = current + dir;
+  if (next >= 0 && next < 12) {
+    current = next;
+    render(current);
+  }
+}
+
+function show(idx) {
+  current = idx;
+  render(current);
+}
+
+// Build nav
+var nav = document.getElementById('nav');
+for (var i = 0; i < 12; i++) {
+  (function(idx) {
+    var btn = document.createElement('button');
+    btn.className = 'nav-btn' + (idx === 0 ? ' active' : '');
+    btn.textContent = pad(idx + 1);
+    btn.onclick = function() { show(idx); };
+    nav.appendChild(btn);
+  })(i);
+}
+
+// Keyboard nav
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight') move(1);
+  if (e.key === 'ArrowLeft') move(-1);
+});
+
+// Initial render
+render(0);
+</script>
+</body>
+</html>
